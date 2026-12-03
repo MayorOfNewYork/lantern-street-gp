@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Street GP — dusk street circuit racer</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #050a10; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #wrap { width: min(1280px, 100vw); }
+  canvas { display: block; width: 100%; height: auto; background: #0e1a20; }
+  #debug { display: none; color: #94a3b8; font: 12px monospace; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="debug"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+<script>
+  if (new URLSearchParams(location.search).get('debug') === '1') {
+    document.getElementById('debug').style.display = 'block';
+  }
+</script>
+</body>
+</html>
